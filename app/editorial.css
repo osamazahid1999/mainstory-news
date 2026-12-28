@@ -3360,3 +3360,112 @@ html[data-theme="dark"] .search-section-links a {
     grid-template-columns: 1fr;
   }
 }
+
+/* Light theme: keep the homepage panels in the editorial palette. */
+html:not([data-theme="dark"]) .breaking {
+  background: #eaf2ff;
+  color: #14243b;
+  border-block: 1px solid #d5e3f8;
+}
+
+html:not([data-theme="dark"]) .breaking-row b {
+  background: #245fc9;
+  color: #fff;
+}
+
+html:not([data-theme="dark"]) .breaking-row a:hover {
+  color: #245fc9;
+}
+
+html:not([data-theme="dark"]) .home-newsletter {
+  background: linear-gradient(120deg, #e8f0fc, #f5f8fc 70%);
+  border: 1px solid #d9e5f4;
+  color: #14243b;
+}
+
+html:not([data-theme="dark"]) .home-newsletter .eyebrow {
+  color: #245fc9;
+}
+
+html:not([data-theme="dark"]) .home-newsletter-copy > p {
+  color: #43546b;
+}
+
+html:not([data-theme="dark"]) .video {
+  background: #edf3fa;
+  border: 1px solid #dae5f1;
+  color: #14243b;
+}
+
+html:not([data-theme="dark"]) .video .section-head::after {
+  background: #cbd9e8;
+}
+
+html:not([data-theme="dark"]) .video .section-head a {
+  border-color: #bfcee0;
+  color: #1d4f9f;
+}
+
+html:not([data-theme="dark"]) .video .story-copy h3 {
+  color: #14243b;
+}
+
+html:not([data-theme="dark"]) .video .story-copy p,
+html:not([data-theme="dark"]) .video .story-meta {
+  color: #475a70;
+}
+
+html:not([data-theme="dark"]) footer {
+  background: #e9eff6;
+  color: #17283d;
+}
+
+html:not([data-theme="dark"]) .footer-brand-logo .brand-logo-image {
+  filter: none;
+}
+
+html:not([data-theme="dark"]) .footer-brand-logo::after {
+  content: none;
+}
+
+html:not([data-theme="dark"]) .footer-topline,
+html:not([data-theme="dark"]) .copyright {
+  border-color: #cbd8e6;
+}
+
+html:not([data-theme="dark"]) .footer-topline .eyebrow,
+html:not([data-theme="dark"]) .footer-topline a {
+  color: #1e55ae;
+}
+
+html:not([data-theme="dark"]) .footer-topline p,
+html:not([data-theme="dark"]) .footer-grid a:not(.logo),
+html:not([data-theme="dark"]) .copyright {
+  color: #41536a;
+}
+
+html:not([data-theme="dark"]) .footer-grid a:not(.logo):hover {
+  color: #1e55ae;
+}
+
+html:not([data-theme="dark"]) .footer-grid .footer-social {
+  color: #254364;
+  border-color: #bdccdc;
+  background: #f7fafd;
+}
+
+html:not([data-theme="dark"]) .footer-grid a.footer-social:hover {
+  color: #fff;
+  border-color: #245fc9;
+  background: #245fc9;
+}
+
+@media (max-width: 700px) {
+  html:not([data-theme="dark"]) .home-newsletter {
+    margin-block: 38px;
+  }
+
+  html:not([data-theme="dark"]) .video {
+    padding: 24px 16px;
+  }
+}
