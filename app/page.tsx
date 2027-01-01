@@ -45,6 +45,15 @@ export default async function Home() {
     )
     .slice(0, 4);
 
+  const explore = mergedStories
+    .filter(
+      (story) =>
+        story.slug !== lead.slug &&
+        !secondary.some((item) => item.slug === story.slug) &&
+        !latest.some((item) => item.slug === story.slug),
+    )
+    .slice(0, 3);
+
   const storiesByCategory = (category: string) =>
     mergedStories.filter(
       (story) => story.category === category.toLowerCase(),
@@ -226,7 +235,7 @@ export default async function Home() {
           </div>
 
           <div className="video-grid">
-            {mergedStories.slice(5, 8).map((story) => (
+            {explore.map((story) => (
               <StoryCard key={story.slug} story={story} />
             ))}
           </div>
