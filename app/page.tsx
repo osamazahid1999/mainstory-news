@@ -200,14 +200,14 @@ export default async function Home() {
           <aside className="home-rail">
             <div className="sidebox">
               <div className="section-head">
-                <h2>Editor's picks</h2>
+                <h2>In focus</h2>
               </div>
 
               {mergedStories.slice(0, 5).map((story, index) => (
                 <article className="ranked" key={story.slug}>
                   <b>{String(index + 1).padStart(2, "0")}</b>
                   <div>
-                    <span className="eyebrow">SELECTED STORY</span>
+                    <span className="eyebrow">LATEST COVERAGE</span>
                     <h3>
                       <Link href={"/news/" + story.slug}>{story.title}</Link>
                     </h3>
