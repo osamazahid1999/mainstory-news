@@ -3,6 +3,7 @@
 import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
+import { GTM_ID } from "@/lib/analyticsConfig";
 
 declare global {
   interface Window {
@@ -14,7 +15,7 @@ declare global {
 export default function GoogleAnalytics() {
   const pathname = usePathname();
   const measurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
-  const tagManagerId = process.env.NEXT_PUBLIC_GTM_ID;
+  const tagManagerId = GTM_ID;
 
   useEffect(() => {
     if (!measurementId || tagManagerId || !window.gtag) return;

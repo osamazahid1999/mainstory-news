@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { GTM_ID } from "@/lib/analyticsConfig";
 
 type AnalyticsValue = string | number | boolean | undefined;
 type AnalyticsPayload = Record<string, AnalyticsValue>;
@@ -17,7 +18,7 @@ export function trackAnalyticsEvent(eventName: string, payload: AnalyticsPayload
     Object.entries(payload).filter(([, value]) => value !== undefined),
   );
 
-  const usesTagManager = Boolean(process.env.NEXT_PUBLIC_GTM_ID);
+  const usesTagManager = Boolean(GTM_ID);
 
   if (usesTagManager) {
     window.dataLayer = window.dataLayer || [];

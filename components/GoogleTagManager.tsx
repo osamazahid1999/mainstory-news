@@ -1,13 +1,14 @@
 import Script from "next/script";
+import { GTM_ID } from "@/lib/analyticsConfig";
 
 export default function GoogleTagManager() {
-  const containerId = process.env.NEXT_PUBLIC_GTM_ID;
+  const containerId = GTM_ID;
 
   if (!containerId) return null;
 
   return (
     <>
-      <Script id="main-story-gtm" strategy="afterInteractive">
+      <Script id="main-story-gtm" strategy="beforeInteractive">
         {`
           (function(w,d,s,l,i){
             w[l]=w[l]||[];
