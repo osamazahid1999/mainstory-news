@@ -138,9 +138,9 @@ export default function SiteHeader() {
         </div>
       </div>
 
-      {breakingItem?.headline && <div className="breaking">
+      <div className={`breaking ${breakingItem?.headline ? "breaking--live" : "breaking--latest"}`}>
         <div className="wrap breaking-row">
-          <b>{breakingItem?.priority === "urgent" ? "URGENT" : "BREAKING"}</b>
+          <b>{breakingItem?.priority === "urgent" ? "URGENT" : breakingItem?.headline ? "BREAKING" : "LATEST"}</b>
           {breakingItem?.href ? (
             <Link
               href={breakingItem.href}
@@ -149,13 +149,13 @@ export default function SiteHeader() {
             >
               {breakingItem.headline}
             </Link>
+          ) : breakingItem?.headline ? (
+            <span>{breakingItem.headline}</span>
           ) : (
-            <span>
-              {breakingItem.headline}
-            </span>
+            <Link href="/latest">Today's essential stories and updates <span aria-hidden="true">→</span></Link>
           )}
         </div>
-      </div>}
+      </div>
 
       {mobileOpen && (
         <div
