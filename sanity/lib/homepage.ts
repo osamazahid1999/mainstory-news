@@ -1,4 +1,4 @@
-import type { Story } from "@/lib/mock-data";
+import type { Story } from "@/lib/story";
 import { sanityClient } from "@/sanity/lib/client";
 
 type CmsStory = Story & {
@@ -47,9 +47,10 @@ export async function getHomepageData(): Promise<HomepageData> {
     }>(homepageQuery, {}, { next: { revalidate: 60 } });
 
     const stories = (result.articles || [])
-      .filter((story) => Boolean(story.image))
+      .filter((story) => Boolean(story.slug && story.title))
       .map(({ bodyText, ...story }) => ({
         ...story,
+        image: story.image || "",
         readTime: estimateReadTime(bodyText),
       }));
 

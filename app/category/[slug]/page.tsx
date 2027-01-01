@@ -5,7 +5,7 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import StoryCard from "@/components/StoryCard";
 import { PageAnalytics } from "@/components/AnalyticsTracker";
-import { categories, storiesByCategory } from "@/lib/mock-data";
+import { categories } from "@/lib/story";
 import { getCmsCategory } from "@/sanity/lib/category";
 
 export async function generateMetadata({
@@ -59,13 +59,7 @@ export default async function CategoryPage({
 
   if (!cms.category && !categories.includes(slug)) notFound();
 
-  const fallbackItems = storiesByCategory(slug);
-  const items = [
-    ...cms.stories,
-    ...fallbackItems.filter(
-      (mock) => !cms.stories.some((story) => story.slug === mock.slug),
-    ),
-  ];
+  const items = cms.stories;
 
   const label = cms.category?.title || (slug === "ai" ? "AI" : slug[0].toUpperCase() + slug.slice(1));
   const leadStory = items[0];
@@ -124,7 +118,12 @@ export default async function CategoryPage({
             </div>
           </section>
         )}
-        {items.length === 0 && <p className="section-empty">More stories are coming soon.</p>}
+        {items.length === 0 && <div className="news-empty-state">
+          <span className="eyebrow">{label.toUpperCase()}</span>
+          <h2>Coverage is on its way.</h2>
+          <p>Published {label} stories will appear here as soon as they are available.</p>
+          <Link href="/latest">Browse latest news <span aria-hidden="true">→</span></Link>
+        </div>}
       </main>
 
       <SiteFooter />

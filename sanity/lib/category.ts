@@ -1,4 +1,4 @@
-import type { Story } from "@/lib/mock-data";
+import type { Story } from "@/lib/story";
 import { sanityClient } from "@/sanity/lib/client";
 
 type CategoryInfo = {
@@ -41,8 +41,8 @@ export async function getCmsCategory(slug: string): Promise<{ category: Category
     }`, { slug }, { next: { revalidate: 60 } });
 
     const stories = (result.stories || [])
-      .filter((story) => Boolean(story.image))
-      .map(({ bodyText, ...story }) => ({ ...story, readTime: estimateReadTime(bodyText) }));
+      .filter((story) => Boolean(story.slug && story.title))
+      .map(({ bodyText, ...story }) => ({ ...story, image: story.image || "", readTime: estimateReadTime(bodyText) }));
 
     return { category: result.category || null, stories };
   } catch {

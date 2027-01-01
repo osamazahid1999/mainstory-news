@@ -1,4 +1,4 @@
-import type { Story } from "@/lib/mock-data";
+import type { Story } from "@/lib/story";
 import { sanityClient } from "@/sanity/lib/client";
 import { urlForImage } from "@/sanity/lib/image";
 
@@ -82,9 +82,10 @@ export async function getAuthorProfile(slug: string): Promise<{
       : undefined;
 
     const stories = (result.stories || [])
-      .filter((story) => Boolean(story.image))
+      .filter((story) => Boolean(story.slug && story.title))
       .map(({ bodyText, ...story }) => ({
         ...story,
+        image: story.image || "",
         readTime: estimateReadTime(bodyText),
       }));
 

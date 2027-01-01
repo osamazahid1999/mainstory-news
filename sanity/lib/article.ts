@@ -1,4 +1,4 @@
-import type { Story } from "@/lib/mock-data";
+import type { Story } from "@/lib/story";
 import { sanityClient } from "@/sanity/lib/client";
 import { urlForImage } from "@/sanity/lib/image";
 
@@ -92,7 +92,7 @@ export async function getCmsArticle(slug: string): Promise<CmsArticle | null> {
     const words = article.bodyText?.trim().split(/\s+/).filter(Boolean).length || 0;
     const image = article.featuredImage?.asset?._ref
       ? urlForImage(article.featuredImage).width(1800).fit("max").quality(88).url()
-      : "https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=1600&q=80";
+      : "";
 
     const socialImage = article.socialImageRef
       ? urlForImage({ asset: { _ref: article.socialImageRef } }).width(1200).height(630).fit("crop").quality(88).url()

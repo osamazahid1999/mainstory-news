@@ -2,7 +2,6 @@ import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { PageAnalytics } from "@/components/AnalyticsTracker";
-import { stories } from "@/lib/mock-data";
 import { searchCmsStories } from "@/sanity/lib/search";
 
 export default async function SearchPage({
@@ -13,21 +12,7 @@ export default async function SearchPage({
   const { q = "" } = await searchParams;
   const query = q.trim().toLowerCase();
   const cmsResults = query ? await searchCmsStories(q) : [];
-  const mockResults = query
-    ? stories.filter((story) =>
-        [story.title, story.excerpt, story.category, story.author]
-          .join(" ")
-          .toLowerCase()
-          .includes(query),
-      )
-    : [];
-
-  const results = [
-    ...cmsResults,
-    ...mockResults.filter(
-      (mock) => !cmsResults.some((story) => story.slug === mock.slug),
-    ),
-  ];
+  const results = cmsResults;
 
   return (
     <>

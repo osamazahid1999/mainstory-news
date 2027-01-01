@@ -4,32 +4,25 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import StoryCard from "@/components/StoryCard";
 import NewsletterSignup from "@/components/NewsletterSignup";
-import { stories as mockStories } from "@/lib/mock-data";
 import { getHomepageData } from "@/sanity/lib/homepage";
 
 const sectionNames = ["world", "technology", "business"];
 
 export default async function Home() {
   const cms = await getHomepageData();
-  const mergedStories = [
-    ...cms.stories,
-    ...mockStories.filter(
-      (mock) => !cms.stories.some((story) => story.slug === mock.slug),
-    ),
-  ];
+  const mergedStories = cms.stories;
 
   const lead =
     mergedStories.find((story) => story.slug === cms.leadSlug) ||
-    cms.stories[0] ||
-    mergedStories[0];
+    cms.stories[0];
 
   const configuredSecondary = cms.secondarySlugs
-    .map((slug) => mergedStories.find((story) => story.slug === slug))
+    .map((slug) => mergedStories.find((story) => story.slug === slug && story.slug !== lead?.slug))
     .filter((story): story is NonNullable<typeof story> => Boolean(story));
 
   const secondary = [
     ...configuredSecondary,
-    ...mergedStories.filter((story) => story.slug !== lead.slug),
+    ...mergedStories.filter((story) => story.slug !== lead?.slug),
   ]
     .filter(
       (story, index, all) =>
@@ -40,7 +33,7 @@ export default async function Home() {
   const latest = mergedStories
     .filter(
       (story) =>
-        story.slug !== lead.slug &&
+        story.slug !== lead?.slug &&
         !secondary.some((item) => item.slug === story.slug),
     )
     .slice(0, 4);
@@ -48,7 +41,7 @@ export default async function Home() {
   const explore = mergedStories
     .filter(
       (story) =>
-        story.slug !== lead.slug &&
+        story.slug !== lead?.slug &&
         !secondary.some((item) => item.slug === story.slug) &&
         !latest.some((item) => item.slug === story.slug),
     )
@@ -79,17 +72,17 @@ export default async function Home() {
             <span>What matters now</span>
           </div>
 
-          <div className="hero">
+          {lead ? <div className="hero">
             <article className="hero-main">
               <div className="hero-art">
-                <Image
+                {lead.image && <Image
                   src={lead.image}
                   alt={lead.imageAlt}
                   fill
                   priority
                   sizes="(max-width: 900px) 100vw, 70vw"
                   className="hero-image"
-                />
+                />}
               </div>
 
               <div className="hero-copy">
@@ -117,7 +110,12 @@ export default async function Home() {
                 <StoryCard key={story.slug} story={story} />
               ))}
             </div>
-          </div>
+          </div> : <div className="news-empty-state">
+            <span className="eyebrow">MAIN STORY NEWS</span>
+            <h1>Coverage is on its way.</h1>
+            <p>Published reporting will appear here as soon as it is available.</p>
+            <Link href="/about">About our newsroom <span aria-hidden="true">→</span></Link>
+          </div>}
         </section>
 
         <nav className="home-discover" aria-label="Explore news topics">
@@ -133,7 +131,7 @@ export default async function Home() {
           </div>
         </nav>
 
-        <section id="latest" className="section home-latest-section">
+        {latest.length > 0 && <section id="latest" className="section home-latest-section">
           <div className="section-head">
             <h2>Latest News</h2>
             <Link href="/latest">View all</Link>
@@ -144,7 +142,7 @@ export default async function Home() {
               <StoryCard key={story.slug} story={story} />
             ))}
           </div>
-        </section>
+        </section>}
 
         <section className="home-newsletter" id="newsletter" aria-labelledby="home-newsletter-title">
           <div className="home-newsletter-copy">
@@ -157,7 +155,7 @@ export default async function Home() {
           </div>
         </section>
 
-        <section className="content-grid home-sections-layout">
+        {mergedStories.length > 0 && <section className="content-grid home-sections-layout">
           <div>
             {sectionNames.map((sectionName) => {
               const items = storiesByCategory(sectionName);
@@ -226,9 +224,9 @@ export default async function Home() {
             </div>
 
           </aside>
-        </section>
+        </section>}
 
-        <section className="section video" id="explore">
+        {explore.length > 0 && <section className="section video" id="explore">
           <div className="section-head">
             <h2>More to explore</h2>
             <Link href="/latest">All stories</Link>
@@ -239,7 +237,7 @@ export default async function Home() {
               <StoryCard key={story.slug} story={story} />
             ))}
           </div>
-        </section>
+        </section>}
       </main>
 
       <SiteFooter />

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import StoryCard from "@/components/StoryCard";
-import { stories as mockStories } from "@/lib/mock-data";
 import { getHomepageData } from "@/sanity/lib/homepage";
 
 export const metadata: Metadata = {
@@ -19,12 +18,7 @@ export const metadata: Metadata = {
 
 export default async function LatestPage() {
   const cms = await getHomepageData();
-  const stories = [
-    ...cms.stories,
-    ...mockStories.filter(
-      (mock) => !cms.stories.some((story) => story.slug === mock.slug),
-    ),
-  ];
+  const stories = cms.stories;
 
   const lead = stories[0];
   const rest = stories.slice(1);
@@ -58,7 +52,7 @@ export default async function LatestPage() {
           </section>
         )}
 
-        <section className="section latest-feed-section">
+        {rest.length > 0 && <section className="section latest-feed-section">
           <div className="section-head">
             <h2>More from the newsroom</h2>
           </div>
@@ -68,7 +62,12 @@ export default async function LatestPage() {
               <StoryCard key={story.slug} story={story} />
             ))}
           </div>
-        </section>
+        </section>}
+        {!lead && <div className="news-empty-state">
+          <span className="eyebrow">LATEST NEWS</span>
+          <h2>Stories are on their way.</h2>
+          <p>Published reporting will appear here as soon as it is available.</p>
+        </div>}
       </main>
 
       <SiteFooter />

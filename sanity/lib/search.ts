@@ -1,4 +1,4 @@
-import type { Story } from "@/lib/mock-data";
+import type { Story } from "@/lib/story";
 import { sanityClient } from "@/sanity/lib/client";
 
 type SearchStory = Story & {
@@ -43,9 +43,10 @@ export async function searchCmsStories(query: string): Promise<Story[]> {
     );
 
     return stories
-      .filter((story) => Boolean(story.image))
+      .filter((story) => Boolean(story.slug && story.title))
       .map(({ bodyText, ...story }) => ({
         ...story,
+        image: story.image || "",
         readTime: estimateReadTime(bodyText),
       }));
   } catch {

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { categories } from "@/lib/mock-data";
+import { categories } from "@/lib/story";
 import { getPublicSiteSettings } from "@/sanity/lib/siteSettings";
 import BrandLogo from "@/components/BrandLogo";
 import { siFacebook, siInstagram, siX, siYoutube, siReddit, siSubstack, siMastodon, siBluesky } from "simple-icons";

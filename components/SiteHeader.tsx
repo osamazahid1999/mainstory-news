@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { categories } from "@/lib/mock-data";
+import { categories } from "@/lib/story";
 import AppearanceCustomizer from "@/components/AppearanceCustomizer";
 import BrandLogo from "@/components/BrandLogo";
 
