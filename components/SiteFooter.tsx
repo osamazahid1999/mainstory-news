@@ -34,7 +34,7 @@ export default async function SiteFooter() {
           <h4>Sections</h4>
           {categories.slice(0,5).map((item) => (
             <Link key={item} href={"/category/" + item}>
-              {item[0].toUpperCase()+item.slice(1)}
+              {item === "ai" ? "AI" : item[0].toUpperCase()+item.slice(1)}
             </Link>
           ))}
         </div>
@@ -61,7 +61,7 @@ export default async function SiteFooter() {
           </div>
         </div>
       </div>
-      <div className="wrap copyright">© 2026 {settings.publicationName}. All rights reserved.</div>
+      <div className="wrap copyright">© {new Date().getUTCFullYear()} {settings.publicationName}. All rights reserved.</div>
     </footer>
   );
 }
