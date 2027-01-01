@@ -24,7 +24,7 @@ export async function generateMetadata({
     };
   }
 
-  const label = cms.category?.title || slug[0].toUpperCase() + slug.slice(1);
+  const label = cms.category?.title || (slug === "ai" ? "AI" : slug[0].toUpperCase() + slug.slice(1));
   const description =
     cms.category?.description ||
     `Latest ${label.toLowerCase()} reporting, analysis and explainers from Main Story.`;
@@ -67,7 +67,7 @@ export default async function CategoryPage({
     ),
   ];
 
-  const label = cms.category?.title || slug[0].toUpperCase() + slug.slice(1);
+  const label = cms.category?.title || (slug === "ai" ? "AI" : slug[0].toUpperCase() + slug.slice(1));
   const leadStory = items[0];
   const remainingStories = items.slice(1);
   const description =
