@@ -7,14 +7,14 @@ import { siFacebook, siInstagram, siX, siYoutube, siReddit, siSubstack, siMastod
 export default async function SiteFooter() {
   const settings = await getPublicSiteSettings();
   const socialLinks = [
-    { label: "Facebook", href: settings.facebookUrl, icon: siFacebook },
-    { label: "Instagram", href: settings.instagramUrl, icon: siInstagram },
-    { label: "X", href: settings.xUrl, icon: siX },
-    { label: "YouTube", href: settings.youtubeUrl, icon: siYoutube },
-    { label: "Reddit", href: settings.redditUrl, icon: siReddit },
-    { label: "Substack", href: settings.substackUrl, icon: siSubstack },
-    { label: "Mastodon", href: settings.mastodonUrl, icon: siMastodon },
-    { label: "Bluesky", href: settings.blueskyUrl, icon: siBluesky },
+    { label: "Facebook", href: settings.facebookUrl || "https://www.facebook.com/MainStoryNews/", icon: siFacebook },
+    { label: "Instagram", href: settings.instagramUrl || "https://www.instagram.com/msinstorynews/", icon: siInstagram },
+    { label: "X", href: settings.xUrl || "https://x.com/mainstorynews", icon: siX },
+    { label: "YouTube", href: settings.youtubeUrl || "https://www.youtube.com/@MainStoryNews", icon: siYoutube },
+    { label: "Reddit", href: settings.redditUrl || "https://www.reddit.com/user/MainStoryNews/", icon: siReddit },
+    { label: "Substack", href: settings.substackUrl || "https://substack.com/@mainstorynews", icon: siSubstack },
+    { label: "Mastodon", href: settings.mastodonUrl || "https://mastodon.social/@mainstorynews", icon: siMastodon },
+    { label: "Bluesky", href: settings.blueskyUrl || "https://bsky.app/profile/mainstorynews.bsky.social", icon: siBluesky },
   ];
 
   return (
