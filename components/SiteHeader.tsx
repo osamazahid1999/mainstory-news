@@ -90,7 +90,9 @@ export default function SiteHeader() {
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen(true)}
           >
-            ☰
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
           </button>
 
           <nav aria-label="Primary navigation">
@@ -128,12 +130,15 @@ export default function SiteHeader() {
             aria-label="Search Main Story"
             onClick={() => setSearchOpen(true)}
           >
-            ⌕
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <circle cx="10.8" cy="10.8" r="6.8" />
+              <path d="m16 16 4.5 4.5" />
+            </svg>
           </button>
         </div>
       </div>
 
-      <div className="breaking">
+      {breakingItem?.headline && <div className="breaking">
         <div className="wrap breaking-row">
           <b>{breakingItem?.priority === "urgent" ? "URGENT" : "BREAKING"}</b>
           {breakingItem?.href ? (
@@ -146,12 +151,11 @@ export default function SiteHeader() {
             </Link>
           ) : (
             <span>
-              {breakingItem?.headline ||
-                "Major developments, verified updates and context from the Main Story newsroom."}
+              {breakingItem.headline}
             </span>
           )}
         </div>
-      </div>
+      </div>}
 
       {mobileOpen && (
         <div
