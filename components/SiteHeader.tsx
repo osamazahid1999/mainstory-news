@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { categories, stories } from "@/lib/mock-data";
+import { categories } from "@/lib/mock-data";
 import AppearanceCustomizer from "@/components/AppearanceCustomizer";
 import BrandLogo from "@/components/BrandLogo";
 
@@ -79,7 +79,6 @@ export default function SiteHeader() {
         <Link className="brand-logo" href="/" aria-label="Main Story News home">
           <BrandLogo />
         </Link>
-        <div className="ad">ADVERTISEMENT</div>
       </div>
 
       <div className="nav-shell">
@@ -99,28 +98,8 @@ export default function SiteHeader() {
             {categories.map((category) => (
               <div className="nav-item" key={category}>
                 <Link href={"/category/" + category}>
-                  {category[0].toUpperCase() + category.slice(1)}
+                  {category === "ai" ? "AI" : category[0].toUpperCase() + category.slice(1)}
                 </Link>
-
-                {category !== "video" && (
-                  <div className="mega-menu">
-                    <div>
-                      <span className="eyebrow">{category.toUpperCase()}</span>
-                      <h3>Top stories</h3>
-                      <p>Latest reporting and analysis from Main Story.</p>
-                    </div>
-                    <div className="mega-stories">
-                      {stories
-                        .filter((story) => story.category === category)
-                        .slice(0, 3)
-                        .map((story) => (
-                          <Link key={story.slug} href={"/news/" + story.slug}>
-                            {story.title}
-                          </Link>
-                        ))}
-                    </div>
-                  </div>
-                )}
               </div>
             ))}
           </nav>
@@ -199,7 +178,7 @@ export default function SiteHeader() {
                   onClick={() => setMobileOpen(false)}
                 >
                   <span>{String(index + 1).padStart(2, "0")}</span>
-                  <strong>{category[0].toUpperCase() + category.slice(1)}</strong>
+                  <strong>{category === "ai" ? "AI" : category[0].toUpperCase() + category.slice(1)}</strong>
                   <b aria-hidden="true">→</b>
                 </Link>
               ))}
@@ -287,7 +266,7 @@ export default function SiteHeader() {
                   href={"/category/" + category}
                   onClick={() => setSearchOpen(false)}
                 >
-                  {category[0].toUpperCase() + category.slice(1)}
+                  {category === "ai" ? "AI" : category[0].toUpperCase() + category.slice(1)}
                   <span>→</span>
                 </Link>
               ))}
